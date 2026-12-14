@@ -1,0 +1,40 @@
+# Виртуальные окружения
+venv/
+.venv/
+env/
+.env/
+ENV/
+
+# Переменные окружения и секреты
+.env
+.env.*
+!.env.example
+local_settings.py
+
+# Кэш Python и скомпилированные файлы
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Django: база данных, логи, медиа и собранная статика
+*.sqlite3
+*.sqlite3-journal
+*.log
+*.pot
+media/
+staticfiles/
+
+# Тесты и покрытие кода
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+
+# Редакторы и ОС
+.vscode/
+.idea/
+.DS_Store
