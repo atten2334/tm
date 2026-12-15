@@ -1,6 +1,8 @@
 from rest_framework import serializers
 from .models import Category, Task
 
+from django.utils import timezone
+
 
 class CategorySerializer(serializers.ModelSerializer):
 
@@ -8,7 +10,7 @@ class CategorySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Category
-        fields = ["name", "description", "user", "created_at"]
+        fields = ["id", "name", "description", "user", "created_at"]
         read_only_fields = ["created_at"]
         validators = [
             serializers.UniqueTogetherValidator(
@@ -36,10 +38,17 @@ class TaskSerializer(serializers.ModelSerializer):
         required=False,
         allow_null=True
     )
+    validators = [
+        serializers.UniqueTogetherValidator(
+            queryset=Task.objects.all(),
+            fields=["title", "user"],
+            message="Task name must be unique."
+        )
+    ]
 
     class Meta:
         model = Task
-        fields = ["title", "description", "user", "created_at",
+        fields = ["id", "title", "description", "user", "created_at",
                   "updated_at", "category", "category_id", "due_date", "priority", "status"]
         read_only_fields = ["created_at", "updated_at"]
 
@@ -57,4 +66,10 @@ class TaskSerializer(serializers.ModelSerializer):
         value = value.strip()
         if not value:
             raise serializers.ValidationError("Task title cannot be empty.")
+        return value
+
+    def validate_due_date(self, value):
+        if value and value < timezone.now().date():
+            raise serializers.ValidationError(
+                "Due date cannot be lower than current time")
         return value
